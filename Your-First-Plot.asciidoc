@@ -1,5 +1,7 @@
 == Your first plot
 
+=== Get some dummy histograms
+
 To just make a plot you need some dummy histograms, which can be created by this small function:
 [source, python]
 ----
@@ -17,18 +19,63 @@ def create_test_histos():
     # create histograms
     h1 = Hist(30, 40, 200, title='Background', markersize=0)
     h2 = h1.Clone(title='Signal')
-    h3 = h1.Clone(title='Data')
-    h4 = h1.Clone(title='Systematics')
+    h3 = h1.Clone(title='Pseudo Data')
 
     # fill the histograms with our distributions
     h1.FillRandom('landau', 10000)
-    h4.FillRandom('landau', 10000)
-    h4.Scale(1.1)
-    h4.Add(h1,-1)
-    h4.Divide(h1)
     map(h2.Fill, signal)
     h3.FillRandom('landau', 10000)
     map(h3.Fill, signal_obs)
 
-    return h1, h2, h3, h4
+    return h1, h2, h3
+
+bag_hist, sig_hist, dat_hist = create_test_histos()
 ----
+
+=== Set the plotting style
+
+To have a nice plot we need to set some fill colors, axis titles and create a style_container object
+[source, python]
+----
+bag_hist.fillstyle = 'solid'
+bag_hist.fillcolor = 'green'
+bag_hist.linecolor = 'green'
+bag_hist.linewidth = 0
+bag_hist.yaxis.SetTitle('Events')
+bag_hist.xaxis.SetTitle('Mass (GeV)')
+
+sig_hist.fillstyle = '0'
+sig_hist.fillcolor = 'red'
+sig_hist.linecolor = 'red'
+sig_hist.linewidth = 1
+sig_hist.yaxis.SetTitle('Events')
+sig_hist.xaxis.SetTitle('Mass (GeV)')
+
+bag_hist.Scale(0.5)
+bag_hist_2 = bag_hist.Clone(title='Background 2')
+bag_hist_2.fillcolor = 'y'
+bag_hist_2.linecolor = 'y'
+
+hist_style = sc.style_container(style = 'CMS', useRoot = False)
+hist_style.Set_additional_text('plot dummy')
+----
+
+=== Make the plot
+
+To create the plot we need to create a plotter object and already fill it with the histograms and some general information like integrated luminosity and center of mass energy. We also add the pseudo-data histogram and adapt the range of the y-axis to have a nice plot.
+[source, python]
+----
+test = plotter(hist=[bag_hist_2,bag_hist], sig = [sig_hist], cms = 13, lumi = 19700, style=hist_style)
+test.Add_data(dat_hist)
+test.Set_axis(ymin = 20, ymax = 5*1e3)
+----
+Now we just need to make the plot and save it, this is all done with:
+[source, python]
+----
+test.make_plot('bla_plt.pdf')
+----
+
+=== Result
+
+The resulting plot than looks hopefully like:
+image::https://twiki.cern.ch/twiki/pub/CMS/DukePlotALot/bla_plt.png
