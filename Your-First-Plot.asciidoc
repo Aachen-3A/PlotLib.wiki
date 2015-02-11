@@ -78,5 +78,6 @@ test.make_plot('bla_plt.pdf')
 === Result
 
 The resulting plot than looks hopefully like:
-image::https://raw.githubusercontent.com/wiki/serdweg/PlotLib/bla_plt.png
-image::https://github.com/Aachen-3A/PlotLib/wiki/bla_plt.png
+image:bla_plt.png
+image:bla_plt.png
+image::bla_plt.png[test]
