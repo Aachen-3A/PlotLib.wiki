@@ -1,6 +1,5 @@
 # DukePlotALot
 
-%TOC%
 ## Introduction
 
 To get the plotting library, you need to check out the repository from github and call the bootstracp script to set up everything:
