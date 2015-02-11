@@ -1,3 +1,6 @@
 = DukePlotALot
-. https://github.com/Aachen-3A/PlotLib/wiki/Setup(Setup)
-. https://github.com/Aachen-3A/PlotLib/wiki/Your-First-Plot(Your first plot)
+
+== Introduction
+
+1. https://github.com/Aachen-3A/PlotLib/wiki/Setup(Setup)
+2. https://github.com/Aachen-3A/PlotLib/wiki/Your-First-Plot(Your first plot)
