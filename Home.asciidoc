@@ -1,21 +1,27 @@
-# DukePlotALot
+= DukePlotALot
 
-## Introduction
+== Introduction
 
 To get the plotting library, you need to check out the repository from github and call the bootstracp script to set up everything:
 
+[source, bash]
+----
     git clone git@github.com:Aachen-3A/TAPAS.git
     ./bootstrap_tapas.sh
-
-A more detailed documentation of the different possibilities to set up your TAPAS enviroment can be found at [TAPAS](https://github.com/Aachen-3A/TAPAS)
+----
+A more detailed documentation of the different possibilities to set up your TAPAS enviroment can be found at https://github.com/Aachen-3A/TAPAS[TAPAS]
 
 For your everyday usage you need to set up CMSSW (to get a newer Matplotlib version) and set up the TAPAS enviroment by calling:
-
+[source, bash]
+----
     source .../TAPAS/setenv_tapas.sh
-
+----
 This includes all library functions of DukePlotALot to the python path and can therefore called by every python program in this enviroment.
-## Includes
+
+== Includes
 
 In your python script you now want to include:
-
+[source, python]
+----
     from DukePlotALot import *
+----
