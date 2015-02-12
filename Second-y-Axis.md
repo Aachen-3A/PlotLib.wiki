@@ -1,3 +1,7 @@
+=== Get some dummy histograms
+
+To just make a plot you need some dummy histograms, which can be created by this small function:
+
 [source, python]
 ----
 #!/bin/env python
