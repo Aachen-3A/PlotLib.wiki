@@ -41,5 +41,6 @@ def main():
 main()    
 ----
 
+image::https://twiki.cern.ch/twiki/pub/CMS/DukePlotALot/TwoAxis.gif[Test]
 
 https://twiki.cern.ch/twiki/pub/CMS/DukePlotALot/TwoAxis.pdf[TwoAxis.pdf]
