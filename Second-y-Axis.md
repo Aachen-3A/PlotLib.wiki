@@ -14,7 +14,6 @@ from rootpy.io import root_open
 
 
 def main():
-
     TestFile = root_open('/user/esch/upgrade_studies/results_trigger.root')
     hist1 = TestFile.hMuonTrig.Clone(title='Trigger Rate')
 
