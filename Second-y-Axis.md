@@ -6,15 +6,17 @@ To just make a plot you need some dummy histograms, which can be created by this
 [source, python]
 ----
 
-#!/bin/env python
+ #!/bin/env python
 
-from DukePlotALot import *
-import style_class as sc
+ from DukePlotALot import *
 
-from rootpy.io import root_open
+ import style_class as sc
+
+ from rootpy.io import root_open
 
 
-def main():
+ def main():
+  
     TestFile = root_open('/user/esch/upgrade_studies/results_trigger.root')
     hist1 = TestFile.hMuonTrig.Clone(title='Trigger Rate')
 
@@ -35,5 +37,5 @@ def main():
     test.make_plot('bla_plt2.pdf')
     return 42
     
-main()
+ main()
 ----
