@@ -9,24 +9,32 @@ import style_class as sc
 from rootpy.io import root_open
 def main():
   
+    # Open a File that includes the Plot for the standard axis
     TestFile = root_open('/user/esch/upgrade_studies/results_trigger.root')
     hist1 = TestFile.hMuonTrig.Clone(title='Trigger Rate')
 
+    # Add the options for the Plot on the standard axis
     hist1.fillstyle = '0'
     hist1.fillcolor = 'red'
     hist1.linecolor = 'black'
     hist1.linewidth = 1
+    # The xaxis infomation will also be used for the second axis
     hist1.xaxis.SetTitle('Mass (GeV)')
 
+    # Open a File that includes the Plot for the second axis
     TestFile2 = root_open('/user/esch/upgrade_studies/results_Efficiency.root')
     hist2 = TestFile2.hMuonEff.Clone(title='Efficiency')
+    # The linecolor of the first Plot for the second axis
+    # is used to define the label color (here 'red')
     hist2.linecolor = 'red'
     hist2.yaxis.SetTitle('Efficiency (%)')
 
     hist_style = sc.style_container(style = 'CMS', useRoot = False)
 
+    # Only hist_axis (default = []) is used for the second axis
+    # sig, hist, data_hist are all plotted on the first axis
     test = plotter(sig = [hist1], hist_axis = [hist2], style=hist_style)
-    test.make_plot('bla_plt2.pdf')
+    test.make_plot('TwoAxes.pdf')
     return 42
 
 main()    
