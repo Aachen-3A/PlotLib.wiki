@@ -1,4 +1,6 @@
-=== Get some dummy histograms
+== Test
+
+=== Test
 
 To just make a plot you need some dummy histograms, which can be created by this small function:
 
