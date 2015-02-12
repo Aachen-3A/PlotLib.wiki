@@ -6,3 +6,4 @@
 2. https://github.com/Aachen-3A/PlotLib/wiki/Your-First-Plot[Your first plot]
 3. https://github.com/Aachen-3A/PlotLib/wiki/Additional-plots[Additional plots]
 4. https://github.com/Aachen-3A/PlotLib/wiki/Systematic-bands[Systematic bands]
+5. https://github.com/Aachen-3A/PlotLib/wiki/Second-y-Axis[Second y-Axis]
