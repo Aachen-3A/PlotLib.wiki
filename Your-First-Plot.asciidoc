@@ -56,7 +56,7 @@ bag_hist_2 = bag_hist.Clone(title='Background 2')
 bag_hist_2.fillcolor = 'y'
 bag_hist_2.linecolor = 'y'
 
-hist_style = sc.style_container(style = 'CMS', useRoot = False)
+hist_style = sc.style_container(style = 'CMS', useRoot = False, cms = 13, lumi = 19700)
 hist_style.Set_additional_text('plot dummy')
 ----
 
@@ -65,7 +65,7 @@ hist_style.Set_additional_text('plot dummy')
 To create the plot we need to create a plotter object and already fill it with the histograms and some general information like integrated luminosity and center of mass energy. We also add the pseudo-data histogram and adapt the range of the y-axis to have a nice plot.
 [source, python]
 ----
-test = plotter(hist=[bag_hist_2,bag_hist], sig = [sig_hist], cms = 13, lumi = 19700, style=hist_style)
+test = plotter(hist=[bag_hist_2,bag_hist], sig = [sig_hist], style=hist_style)
 test.Add_data(dat_hist)
 test.Set_axis(ymin = 20, ymax = 5*1e3)
 ----
