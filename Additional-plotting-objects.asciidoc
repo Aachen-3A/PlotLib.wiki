@@ -33,3 +33,12 @@ And of course you can have them combined (for this functionality you could also 
 plot_both_cuts(test.Get_axis1(),0.1, -0.2, include = False)
 ----
 An example plot with upper and lower cut would then look like this https://twiki.cern.ch/twiki/pub/CMS/DukePlotALot/Elesh1_Ele_pt_resolution_500_1000.pdf[example]
+
+=== Gauss fit
+
+If you want to also fit a gaussian and plot it into your figure you can use this function:
+[source, python]
+----
+plot_gauss_fit(test.Get_axis1(), bghists.getHistList()[0], xmin = -0.5, xmax = 0.5)
+----
+Which gets the axis where the plot should appear, the histogram which will be used for the fit and the fitting range. The result should then look like this https://twiki.cern.ch/twiki/pub/CMS/DukePlotALot/Muonsh1_Muon_pt_resolution_500_1000.pdf[example]
